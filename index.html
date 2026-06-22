@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Freshcheck — Food Quality Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="stage">
+    <div class="card">
+
+      <header class="card__header">
+        <p class="eyebrow">Food Quality Detection</p>
+        <h1 class="title">Freshcheck</h1>
+        <p class="subtitle">Upload a photo. We'll read its freshness.</p>
+      </header>
+
+      <section class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="dropzone__inner" id="dropzoneInner">
+          <svg class="dropzone__icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 6C16.8 6 11 11.8 11 19c0 .7.1 1.4.2 2.1C7.1 22.1 4 25.7 4 30c0 5 4 9 9 9h25c4.4 0 8-3.6 8-8 0-3.9-2.8-7.2-6.5-7.8C39.8 22.1 40 21.1 40 20c0-7.7-6.3-14-14-14-.7 0-1.3 0-2 .1V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M24 17v15M24 17l-5 5M24 17l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="dropzone__text">Drop an image here, or <span class="link">browse</span></p>
+          <p class="dropzone__hint">JPG or PNG &middot; one item at a time</p>
+        </div>
+
+        <div class="scan" id="scanArea" hidden>
+          <img id="previewImg" class="scan__img" alt="Uploaded food item" />
+          <div class="scan__line" id="scanLine"></div>
+        </div>
+      </section>
+
+      <section class="result" id="result" hidden>
+        <div class="result__gauge">
+          <svg viewBox="0 0 120 70" class="gauge">
+            <path class="gauge__track" d="M10 65 A 50 50 0 0 1 110 65" />
+            <path class="gauge__fill" id="gaugeFill" d="M10 65 A 50 50 0 0 1 110 65" />
+          </svg>
+          <div class="gauge__readout">
+            <span class="gauge__pct" id="confidenceValue">0%</span>
+            <span class="gauge__label">confidence</span>
+          </div>
+        </div>
+
+        <div class="result__detail">
+          <p class="result__eyebrow" id="resultEyebrow">Verdict</p>
+          <h2 class="result__verdict" id="resultLabel">—</h2>
+          <p class="result__note" id="resultNote"></p>
+          <button class="btn-secondary" id="resetBtn">Check another item</button>
+        </div>
+      </section>
+
+      <p class="status" id="status">Loading model&hellip;</p>
+
+    </div>
+
+    <footer class="footnote">
+      Runs entirely in your browser — no images are uploaded anywhere.
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
